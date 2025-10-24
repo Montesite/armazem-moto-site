@@ -1,4 +1,5 @@
 import { Shield, Heart, Award } from "lucide-react";
+import aboutImage from "@/assets/about-shop.jpg";
 
 const About = () => {
   return (
@@ -10,7 +11,7 @@ const About = () => {
           </h2>
           <div className="w-24 h-1 bg-secondary mx-auto mb-12"></div>
 
-          <div className="prose prose-lg max-w-none mb-16">
+          <div className="prose prose-lg max-w-none mb-12">
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
               O Armazém Shop Motos nasceu para ser mais que uma loja: somos o ponto de referência 
               para quem vive, trabalha ou sonha em estar sobre duas rodas. Localizados em Guanambi – Bahia, 
@@ -26,6 +27,15 @@ const About = () => {
               iniciante até o apaixonado por performance e estilo. Nosso posicionamento é claro: 
               somos o lugar onde a paixão por motos encontra confiança, qualidade e segurança.
             </p>
+          </div>
+
+          {/* Store Image */}
+          <div className="mb-16 rounded-xl overflow-hidden shadow-2xl">
+            <img 
+              src={aboutImage} 
+              alt="Interior da loja Armazem Shop Motos com equipamentos e acessórios para motociclistas"
+              className="w-full h-[400px] object-cover"
+            />
           </div>
 
           {/* Mission, Vision, Values */}
