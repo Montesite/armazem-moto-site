@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -47,9 +48,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <div className="flex items-center">
-            <span className="text-2xl font-bold text-primary">
-              Armazem Shop <span className="text-secondary">Motos</span>
-            </span>
+            <img src={logo} alt="Armazem Shop Motos" className="h-12 md:h-14" />
           </div>
 
           {/* Desktop Navigation */}

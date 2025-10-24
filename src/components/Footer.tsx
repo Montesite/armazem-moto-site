@@ -1,4 +1,5 @@
 import { MapPin, Phone, Mail, Clock, Instagram, Facebook } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 const Footer = () => {
   return (
@@ -7,7 +8,7 @@ const Footer = () => {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
           {/* About */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">Armazem Shop Motos</h3>
+            <img src={logo} alt="Armazem Shop Motos" className="h-16 sm:h-20 mb-3 sm:mb-4" />
             <p className="text-primary-foreground/80 text-xs sm:text-sm leading-relaxed">
               Sua melhor opção no mundo duas rodas! Equipamentos, motopeças, oficina e muito mais.
             </p>
