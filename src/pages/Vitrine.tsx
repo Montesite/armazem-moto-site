@@ -30,9 +30,9 @@ const Vitrine = () => {
   }, []);
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col">
+    <div className="h-screen overflow-hidden flex flex-col fixed inset-0">
       <Header />
-      <div className="flex-1 mt-20">
+      <div className="flex-1 mt-20 overflow-hidden">
         <iframe
           src="https://v4.egestor.com.br/vitrine/?s=armazemshopmotos"
           style={{
