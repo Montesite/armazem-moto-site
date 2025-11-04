@@ -16,6 +16,19 @@ const Vitrine = () => {
     return () => window.removeEventListener("resize", calculateHeight);
   }, []);
 
+  useEffect(() => {
+    // Carrega o script do MonteSite
+    const script = document.createElement("script");
+    script.src = "https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe";
+    script.async = true;
+    document.body.appendChild(script);
+
+    return () => {
+      // Remove o script quando o componente for desmontado
+      document.body.removeChild(script);
+    };
+  }, []);
+
   return (
     <div className="h-screen overflow-hidden flex flex-col">
       <Header />
@@ -30,6 +43,7 @@ const Vitrine = () => {
           title="Demonstração de Vitrine"
         />
       </div>
+      <div id="montesite-footer-badge" className="h-[63px]"></div>
     </div>
   );
 };
