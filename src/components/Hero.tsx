@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { Phone } from "lucide-react";
+import { Phone, Store } from "lucide-react";
+import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-motorcycle-shop.jpg";
 
 const Hero = () => {
@@ -39,6 +40,16 @@ const Hero = () => {
                 <Phone className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
                 Fale no WhatsApp
               </a>
+            </Button>
+            <Button
+              size="lg"
+              asChild
+              className="bg-accent hover:bg-accent/90 text-accent-foreground text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 w-full sm:w-auto"
+            >
+              <Link to="/vitrine">
+                <Store className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+                Ver Nossa Vitrine
+              </Link>
             </Button>
             <Button
               size="lg"
