@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo.png";
@@ -7,7 +7,8 @@ const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const isVitrinePage = location.pathname === "/vitrine";
+  const navigate = useNavigate();
+  const isHomePage = location.pathname === "/";
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
@@ -15,6 +16,21 @@ const Header = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+  const handleNavigation = (id: string) => {
+    setIsMobileMenuOpen(false);
+    
+    if (id === "hero") {
+      navigate("/");
+      return;
+    }
+    
+    if (!isHomePage) {
+      navigate("/", { state: { scrollTo: id } });
+    } else {
+      scrollToSection(id);
+    }
+  };
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -25,9 +41,16 @@ const Header = () => {
         top: offsetPosition,
         behavior: "smooth"
       });
-      setIsMobileMenuOpen(false);
     }
   };
+
+  useEffect(() => {
+    if (location.state?.scrollTo && isHomePage) {
+      setTimeout(() => {
+        scrollToSection(location.state.scrollTo);
+      }, 100);
+    }
+  }, [location, isHomePage]);
   const menuItems = [{
     label: "Início",
     id: "hero"
@@ -64,16 +87,14 @@ const Header = () => {
                   {item.label}
                 </Link>
               ) : (
-                <button key={item.id} onClick={() => scrollToSection(item.id)} className="text-foreground hover:text-secondary transition-colors font-medium">
+                <button key={item.id} onClick={() => handleNavigation(item.id)} className="text-foreground hover:text-secondary transition-colors font-medium">
                   {item.label}
                 </button>
               )
             )}
-            {!isVitrinePage && (
-              <Button variant="default" onClick={() => scrollToSection("contact")} className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                Fale conosco
-              </Button>
-            )}
+            <Button variant="default" onClick={() => handleNavigation("contact")} className="bg-primary hover:bg-primary/90 text-primary-foreground">
+              Fale conosco
+            </Button>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -90,16 +111,14 @@ const Header = () => {
                   {item.label}
                 </Link>
               ) : (
-                <button key={item.id} onClick={() => scrollToSection(item.id)} className="block w-full text-left py-3 text-foreground hover:text-secondary transition-colors font-medium">
+                <button key={item.id} onClick={() => handleNavigation(item.id)} className="block w-full text-left py-3 text-foreground hover:text-secondary transition-colors font-medium">
                   {item.label}
                 </button>
               )
             )}
-            {!isVitrinePage && (
-              <Button variant="default" onClick={() => scrollToSection("contact")} className="w-full mt-4 bg-primary hover:bg-primary/90 text-primary-foreground">
-                Fale conosco
-              </Button>
-            )}
+            <Button variant="default" onClick={() => handleNavigation("contact")} className="w-full mt-4 bg-primary hover:bg-primary/90 text-primary-foreground">
+              Fale conosco
+            </Button>
           </nav>}
       </div>
     </header>;
