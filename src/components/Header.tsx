@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo.png";
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const isVitrinePage = location.pathname === "/vitrine";
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
@@ -38,6 +41,10 @@ const Header = () => {
     label: "Serviços",
     id: "services"
   }, {
+    label: "Vitrine",
+    id: "vitrine",
+    isLink: true
+  }, {
     label: "Contato",
     id: "contact"
   }];
@@ -51,12 +58,22 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            {menuItems.map(item => <button key={item.id} onClick={() => scrollToSection(item.id)} className="text-foreground hover:text-secondary transition-colors font-medium">
-                {item.label}
-              </button>)}
-            <Button variant="default" onClick={() => scrollToSection("contact")} className="bg-primary hover:bg-primary/90 text-primary-foreground">
-              Fale conosco
-            </Button>
+            {menuItems.map(item => 
+              item.isLink ? (
+                <Link key={item.id} to="/vitrine" className="text-foreground hover:text-secondary transition-colors font-medium">
+                  {item.label}
+                </Link>
+              ) : (
+                <button key={item.id} onClick={() => scrollToSection(item.id)} className="text-foreground hover:text-secondary transition-colors font-medium">
+                  {item.label}
+                </button>
+              )
+            )}
+            {!isVitrinePage && (
+              <Button variant="default" onClick={() => scrollToSection("contact")} className="bg-primary hover:bg-primary/90 text-primary-foreground">
+                Fale conosco
+              </Button>
+            )}
           </nav>
 
           {/* Mobile Menu Button */}
@@ -67,12 +84,22 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && <nav className="md:hidden py-4 border-t border-border">
-            {menuItems.map(item => <button key={item.id} onClick={() => scrollToSection(item.id)} className="block w-full text-left py-3 text-foreground hover:text-secondary transition-colors font-medium">
-                {item.label}
-              </button>)}
-            <Button variant="default" onClick={() => scrollToSection("contact")} className="w-full mt-4 bg-primary hover:bg-primary/90 text-primary-foreground">
-              Fale conosco
-            </Button>
+            {menuItems.map(item => 
+              item.isLink ? (
+                <Link key={item.id} to="/vitrine" className="block w-full text-left py-3 text-foreground hover:text-secondary transition-colors font-medium" onClick={() => setIsMobileMenuOpen(false)}>
+                  {item.label}
+                </Link>
+              ) : (
+                <button key={item.id} onClick={() => scrollToSection(item.id)} className="block w-full text-left py-3 text-foreground hover:text-secondary transition-colors font-medium">
+                  {item.label}
+                </button>
+              )
+            )}
+            {!isVitrinePage && (
+              <Button variant="default" onClick={() => scrollToSection("contact")} className="w-full mt-4 bg-primary hover:bg-primary/90 text-primary-foreground">
+                Fale conosco
+              </Button>
+            )}
           </nav>}
       </div>
     </header>;
